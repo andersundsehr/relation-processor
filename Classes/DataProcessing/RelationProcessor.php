@@ -78,8 +78,8 @@ final readonly class RelationProcessor implements DataProcessorInterface
 
         $records = [];
 
-        $pageRepository = $cObj->getTypoScriptFrontendController()?->sys_page;
-        $pageRepository instanceof PageRepository ?: throw new RuntimeException('PageRepository not found', 4904331429);
+        // the page repository of the current context (language, workspace), as the core data processors use it
+        $pageRepository = GeneralUtility::makeInstance(PageRepository::class);
 
         foreach ($rows as $row) {
             // Versioning preview:
